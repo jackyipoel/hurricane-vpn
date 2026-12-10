@@ -1,9 +1,14 @@
 [package]
 name = "hurricane-vpn"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "HURRICANE VPN - fast Rust proxy engine (client + server) for the HURRICANE VPN browser extensions"
 license = "MIT"
+
+[dependencies]
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+rand = "0.8"
 
 [profile.release]
 opt-level = 3

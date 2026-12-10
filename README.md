@@ -41,7 +41,7 @@ Di VPS Linux kamu:
 
 ```bash
 # salin binary hurricane-vpn ke server, lalu jalankan:
-./hurricane-vpn --listen 0.0.0.0:1080 --auth jack:passwordkuat
+./hurricane-vpn --listen 0.0.0.0:1080 --auth jack:passwordkuat --key kuncipribadi
 ```
 
 Buka port 1080 di firewall VPS. Selesai — itu server HURRICANE kamu.
@@ -51,13 +51,13 @@ Buka port 1080 di firewall VPS. Selesai — itu server HURRICANE kamu.
 Windows (klik dua kali `start-client.bat`, edit dulu alamat servernya) atau manual:
 
 ```
-hurricane-vpn.exe --upstream ALAMAT_SERVER:1080 --upstream-user jack --upstream-pass passwordkuat
+hurricane-vpn.exe --upstream ALAMAT_SERVER:1080 --upstream-user jack --upstream-pass passwordkuat --key kuncipribadi
 ```
 
 Linux/macOS:
 
 ```bash
-./hurricane-vpn --upstream ALAMAT_SERVER:1080 --upstream-user jack --upstream-pass passwordkuat
+./hurricane-vpn --upstream ALAMAT_SERVER:1080 --upstream-user jack --upstream-pass passwordkuat --key kuncipribadi
 ```
 
 ## 3. Pasang ekstensi
@@ -90,6 +90,7 @@ Windows/Linux/macOS secara gratis di tab **Actions**.
 
 - Selalu pakai `--auth` di server, password yang kuat dan unik.
 - Trafik browser ke situs HTTPS tetap terenkripsi ujung-ke-ujung seperti biasa.
-- Koneksi client→server HURRICANE v0.1.0 belum terenkripsi (SOCKS5 standar);
-  untuk enkripsi penuh di jaringan tidak tepercaya, jalankan server di balik
-  WireGuard/SSH tunnel, atau nantikan v0.2 (enkripsi bawaan).
+- Sejak v0.2.0, koneksi client→server terenkripsi penuh dengan
+  XChaCha20-Poly1305 bila `--key` dipasang sama di kedua ujung
+  (kunci sesi diturunkan dari password + salt acak per koneksi).
+  Tanpa `--key`, koneksi berjalan tanpa enkripsi (mode kompatibilitas).

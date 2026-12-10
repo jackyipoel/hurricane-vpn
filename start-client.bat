@@ -8,6 +8,7 @@ rem ============================================================
 set SERVER=ALAMAT_SERVER:1080
 set USERNAME=jack
 set PASSWORD=passwordkuat
+set KEY=kuncipribadi
 
-hurricane-vpn.exe --upstream %SERVER% --upstream-user %USERNAME% --upstream-pass %PASSWORD%
+hurricane-vpn.exe --upstream %SERVER% --upstream-user %USERNAME% --upstream-pass %PASSWORD% --key %KEY%
 pause
