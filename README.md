@@ -1,5 +1,7 @@
 # HURRICANE VPN
 
+<p align="center"><img src="logo.png" width="180" alt="HURRICANE VPN logo"></p>
+
 VPN pribadi bertenaga **Rust**, gratis selamanya karena servernya milik kamu sendiri.
 Ekstensi untuk **Chrome, Edge, Brave, Opera, Vivaldi** (folder `extension-chromium`)
 dan **Firefox** (folder `extension-firefox`).
