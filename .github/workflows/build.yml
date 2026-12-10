@@ -18,6 +18,9 @@ jobs:
           - os: macos-latest
             artifact: hurricane-vpn-macos
             binary: target/release/hurricane-vpn
+          - os: ubuntu-24.04-arm
+            artifact: hurricane-vpn-linux-arm64
+            binary: target/release/hurricane-vpn
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +30,14 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.binary }}
+      - name: Publish Linux ARM64 to Release
+        if: matrix.os == 'ubuntu-24.04-arm'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          cp target/release/hurricane-vpn hurricane-vpn-linux-arm64
+          gh release create v0.2.0 --title "HURRICANE VPN v0.2.0" --notes "HURRICANE VPN core. Ekstensi browser ada di folder extension-chromium dan extension-firefox di repo ini." hurricane-vpn-linux-arm64 || gh release upload v0.2.0 hurricane-vpn-linux-arm64 --clobber
       - name: Publish Windows exe to Release
         if: matrix.os == 'windows-latest'
         env:
