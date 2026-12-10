@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>HURRICANE VPN</title>
+<style>
+  body { width: 300px; margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #062544; color: #eaf6ff; }
+  .wrap { padding: 18px; text-align: center; }
+  h1 { font-size: 20px; margin: 4px 0 2px; letter-spacing: 1px; }
+  .tag { font-size: 11px; color: #7dd3fc; margin-bottom: 14px; }
+  #power {
+    width: 92px; height: 92px; border-radius: 50%; border: 4px solid #38bdf8;
+    background: #0a3a66; color: #eaf6ff; font-size: 15px; font-weight: bold;
+    cursor: pointer; transition: all .2s;
+  }
+  #power.on { background: #0284c7; box-shadow: 0 0 24px #38bdf8; }
+  #status { margin: 12px 0 4px; font-size: 13px; font-weight: bold; }
+  .fields { text-align: left; margin-top: 12px; font-size: 12px; color: #bae6fd; }
+  input {
+    width: 100%; box-sizing: border-box; margin: 4px 0 10px; padding: 8px;
+    border-radius: 6px; border: 1px solid #0369a1; background: #082f52; color: #fff;
+  }
+  .note { font-size: 11px; color: #93c5fd; line-height: 1.5; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="icons/icon48.png" width="48" height="48" alt="">
+  <h1>HURRICANE VPN</h1>
+  <div class="tag">Powered by Rust &bull; Free forever, your own server</div>
+  <button id="power">CONNECT</button>
+  <div id="status">Tidak terhubung</div>
+  <div class="fields">
+    <label>Alamat core HURRICANE (Rust) di komputer ini</label>
+    <input id="host" value="127.0.0.1">
+    <label>Port</label>
+    <input id="port" type="number" value="1080">
+  </div>
+  <div class="note">Jalankan dulu program <b>hurricane-vpn</b> (Rust core) di komputer,
+  lalu tekan CONNECT. Semua trafik browser akan lewat server HURRICANE kamu.</div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
